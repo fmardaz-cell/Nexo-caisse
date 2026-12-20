@@ -1,8 +1,8 @@
-// Nexo Cash — service worker (v1.7)
+// Nexo Cash — service worker (v1.8)
 // Réseau d'abord : chaque nouvelle version publiée arrive tout de suite ;
 // la copie en cache sert seulement quand il n'y a pas de connexion.
-const CACHE = 'nexo-cash-v1.7';
-const FILES = ['/', '/index.html', '/manifest.json', '/icon-180.png', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'nexo-cash-v1.8';
+const FILES = ['/', '/index.html', '/manifest.json', '/sync.js', '/icon-180.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -17,7 +17,8 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
