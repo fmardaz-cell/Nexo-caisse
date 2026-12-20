@@ -1,0 +1,17 @@
+{
+  "name": "RAH | Nexo Cash",
+  "short_name": "Nexo Cash",
+  "description": "Gestion financière Nexo Cash",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDEDED",
+  "theme_color": "#86262C",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
