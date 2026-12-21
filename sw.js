@@ -1,7 +1,7 @@
-// Nexo Cash — service worker (v2.3)
+// Nexo Cash — service worker (v2.4)
 // Réseau d'abord : chaque nouvelle version publiée arrive tout de suite ;
 // la copie en cache sert seulement quand il n'y a pas de connexion.
-const CACHE = 'nexo-cash-v2.3';
+const CACHE = 'nexo-cash-v2.4';
 const FILES = ['/', '/index.html', '/manifest.json', '/sync.js', '/icon-180.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
